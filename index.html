@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Alondra 💍</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: pink;
+    text-align:center;
+    overflow:hidden;
+}
+
+h1{
+    margin-top:80px;
+    font-size:40px;
+}
+
+#timer{
+    font-size:24px;
+    margin-top:10px;
+}
+
+.buttons{
+    margin-top:80px;
+    position:relative;
+}
+
+button{
+    font-size:22px;
+    padding:15px 30px;
+    margin:20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    position:relative;
+}
+
+#yes{
+    background:#ff4d88;
+    color:white;
+}
+
+#no{
+    background:white;
+    color:#ff4d88;
+}
+
+#message{
+    font-size:28px;
+    margin-top:50px;
+}
+
+#hand{
+    width:50px;
+    position:absolute;
+    display:none;
+    transition: all 0.5s ease;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Alondra, will you marry me? 💖</h1>
+
+<div id="timer"></div>
+
+<div class="buttons">
+    <button id="yes">Yes 💍</button>
+    <button id="no">No</button>
+</div>
+
+<!-- Use your local hand image -->
+<img src="assets/mouse pointer.png" id="hand" alt="hand pointing">
+
+<div id="message"></div>
+
+<script>
+
+// Countdown to April 22 2029
+const targetDate = new Date("April 22, 2029 00:00:00").getTime();
+
+function updateTimer(){
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const years = Math.floor(distance / (1000*60*60*24*365));
+    const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+    document.getElementById("timer").innerText =
+        years + " years " +
+        hours + " hours " +
+        minutes + " minutes " +
+        seconds + " seconds";
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+// Hand guiding logic
+const noButton = document.getElementById("no");
+const yesButton = document.getElementById("yes");
+const hand = document.getElementById("hand");
+
+noButton.addEventListener("mouseover", () => {
+    hand.style.display = "block";
+    
+    // Get button positions
+    const yesRect = yesButton.getBoundingClientRect();
+    const noRect = noButton.getBoundingClientRect();
+
+    // Start hand at the No button
+    hand.style.left = noRect.left + "px";
+    hand.style.top = (noRect.top + noRect.height + 10) + "px";
+
+    // Move hand toward Yes button after 0.2s
+    setTimeout(() => {
+        hand.style.left = yesRect.left + "px";
+        hand.style.top = (yesRect.top + yesRect.height + 10) + "px";
+    }, 200);
+});
+
+// YES button message
+yesButton.onclick = () => {
+    document.getElementById("message").innerHTML =
+    "You just made me the happiest person ever 💖<br><br>" +
+    "I promise to love you, support you, and annoy you forever 😆<br>" +
+    "I can't wait for our future together, Alondra.";
+};
+</script>
+
+</body>
+</html>
